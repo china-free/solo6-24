@@ -78,13 +78,14 @@ class DeploymentLoader:
                 records.extend(self._parse_records(data))
             except Exception as e:
                 print(f"警告: 加载 {file_path} 失败: {e}")
-        for file_path in dir_path.glob('**/*.{yaml,yml}'):
-            try:
-                with open(file_path, 'r', encoding='utf-8') as f:
-                    data = yaml.safe_load(f)
-                records.extend(self._parse_records(data))
-            except Exception as e:
-                print(f"警告: 加载 {file_path} 失败: {e}")
+        for ext in ('yaml', 'yml'):
+            for file_path in dir_path.glob(f'**/*.{ext}'):
+                try:
+                    with open(file_path, 'r', encoding='utf-8') as f:
+                        data = yaml.safe_load(f)
+                    records.extend(self._parse_records(data))
+                except Exception as e:
+                    print(f"警告: 加载 {file_path} 失败: {e}")
         return records
 
     def _parse_records(self, data: Any) -> List[DeploymentRecord]:
