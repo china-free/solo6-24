@@ -1,0 +1,313 @@
+{
+  "generated_at": "2026-06-17T14:34:09.375169",
+  "source_deployment": {
+    "deploy_id": "DEPLOY-20260616-002",
+    "service_name": "user-service",
+    "environment": "production",
+    "deploy_time": "2026-06-16T16:00:00",
+    "deployer": "li.si",
+    "status": "success",
+    "image": {
+      "repository": "registry.example.com",
+      "name": "user-service",
+      "tag": "v2.3.0",
+      "digest": "sha256:def456abc123",
+      "full_image": "registry.example.com/user-service:v2.3.0"
+    },
+    "config_version": {
+      "version": "config-v2.2.0",
+      "config_path": "k8s/production/user-service/config-v2.2.0.yaml",
+      "environment": "production",
+      "change_summary": "调整JVM内存参数"
+    },
+    "database_changes": [],
+    "change_summary": "修复用户信息更新Bug",
+    "rollback_note": "",
+    "source_commit": "def456abc1237890",
+    "metadata": {}
+  },
+  "target_deployment": {
+    "deploy_id": "DEPLOY-20260615-001",
+    "service_name": "user-service",
+    "environment": "production",
+    "deploy_time": "2026-06-15T10:30:00",
+    "deployer": "wang.wu",
+    "status": "success",
+    "image": {
+      "repository": "registry.example.com",
+      "name": "user-service",
+      "tag": "v2.2.0",
+      "digest": "sha256:123abc456def",
+      "full_image": "registry.example.com/user-service:v2.2.0"
+    },
+    "config_version": {
+      "version": "config-v2.2.0",
+      "config_path": "k8s/production/user-service/config-v2.2.0.yaml",
+      "environment": "production",
+      "change_summary": null
+    },
+    "database_changes": [
+      {
+        "script_name": "V2026061501__add_user_index.sql",
+        "script_path": "db/migrations/V2026061501__add_user_index.sql",
+        "version": "2026061501",
+        "is_reversible": false,
+        "rollback_script_path": null,
+        "description": "为用户表添加索引（不可回滚）"
+      }
+    ],
+    "change_summary": "用户列表查询性能优化",
+    "rollback_note": "包含不可回滚的数据库变更，回滚需DBA介入",
+    "source_commit": "123abc456def7890",
+    "metadata": {}
+  },
+  "check_report": {
+    "target_deploy_id": "DEPLOY-20260615-001",
+    "timestamp": "2026-06-17T14:34:09.308240",
+    "has_blockers": false,
+    "has_errors": true,
+    "has_warnings": false,
+    "checks": [
+      {
+        "name": "target_version_existence",
+        "severity": "info",
+        "passed": true,
+        "message": "目标版本 DEPLOY-20260615-001 存在且有效",
+        "details": {
+          "target_deploy_id": "DEPLOY-20260615-001"
+        }
+      },
+      {
+        "name": "database_reversibility",
+        "severity": "info",
+        "passed": true,
+        "message": "源版本无数据库变更",
+        "details": {
+          "source_deploy_id": "DEPLOY-20260616-002"
+        }
+      },
+      {
+        "name": "image_config_match",
+        "severity": "info",
+        "passed": true,
+        "message": "目标版本的镜像与配置版本匹配正常",
+        "details": {
+          "target_image_tag": "v2.2.0",
+          "target_config_version": "config-v2.2.0",
+          "expected_config_version": "config-v2.2.0"
+        }
+      },
+      {
+        "name": "image_availability",
+        "severity": "info",
+        "passed": true,
+        "message": "镜像 registry.example.com/user-service:v2.2.0 在仓库中可用",
+        "details": {
+          "image_repository": "registry.example.com",
+          "image_name": "user-service",
+          "image_tag": "v2.2.0",
+          "image_digest": "sha256:123abc456def",
+          "full_image": "registry.example.com/user-service:v2.2.0"
+        }
+      },
+      {
+        "name": "config_file_existence",
+        "severity": "error",
+        "passed": false,
+        "message": "配置文件不存在: k8s/production/user-service/config-v2.2.0.yaml",
+        "details": {
+          "config_path": "k8s/production/user-service/config-v2.2.0.yaml",
+          "config_version": "config-v2.2.0",
+          "environment": "production",
+          "full_path": "k8s/production/user-service/config-v2.2.0.yaml"
+        }
+      },
+      {
+        "name": "version_compatibility",
+        "severity": "info",
+        "passed": true,
+        "message": "版本兼容，可以安全回滚: v2.3.0 -> v2.2.0",
+        "details": {
+          "source_image_tag": "v2.3.0",
+          "target_image_tag": "v2.2.0",
+          "version_comparison": "target_older"
+        }
+      },
+      {
+        "name": "deployment_chain",
+        "severity": "info",
+        "passed": true,
+        "message": "发布链完整，中间没有失败的发布",
+        "details": {
+          "relevant_deployments_count": 2,
+          "failed_deployments_in_between": []
+        }
+      }
+    ]
+  },
+  "diff_summary": [
+    {
+      "field": "image.tag",
+      "source_value": "v2.3.0",
+      "target_value": "v2.2.0",
+      "change_type": "modified",
+      "category": "image"
+    },
+    {
+      "field": "image.digest",
+      "source_value": "sha256:def456abc123",
+      "target_value": "sha256:123abc456def",
+      "change_type": "modified",
+      "category": "image"
+    },
+    {
+      "field": "change_summary",
+      "source_value": "修复用户信息更新Bug",
+      "target_value": "用户列表查询性能优化",
+      "change_type": "modified",
+      "category": "metadata"
+    },
+    {
+      "field": "rollback_note",
+      "source_value": "",
+      "target_value": "包含不可回滚的数据库变更，回滚需DBA介入",
+      "change_type": "modified",
+      "category": "metadata"
+    },
+    {
+      "field": "source_commit",
+      "source_value": "def456abc1237890",
+      "target_value": "123abc456def7890",
+      "change_type": "modified",
+      "category": "metadata"
+    }
+  ],
+  "plan": {
+    "source_deploy_id": "DEPLOY-20260616-002",
+    "target_deploy_id": "DEPLOY-20260615-001",
+    "service_name": "user-service",
+    "environment": "production",
+    "created_at": "2026-06-17T14:34:09.308513",
+    "total_estimated_minutes": 36,
+    "notes": [
+      "源版本: DEPLOY-20260616-002 (镜像: v2.3.0, 配置: config-v2.2.0)",
+      "目标版本: DEPLOY-20260615-001 (镜像: v2.2.0, 配置: config-v2.2.0)",
+      "服务: user-service, 环境: production",
+      "发布人: li.si, 发布时间: 2026-06-16 16:00:00",
+      "源版本变更摘要: 修复用户信息更新Bug",
+      "目标版本变更摘要: 用户列表查询性能优化"
+    ],
+    "warnings": [
+      "[错误] 配置文件不存在: k8s/production/user-service/config-v2.2.0.yaml"
+    ],
+    "steps": [
+      {
+        "step_id": "prep-001-45c21127",
+        "step_type": "verify",
+        "title": "回滚前准备",
+        "description": "确认回滚参数：从版本 DEPLOY-20260616-002 (v2.3.0) 回滚到 DEPLOY-20260615-001 (v2.2.0)",
+        "command": "echo '确认回滚操作已获授权，相关人员已通知'",
+        "expected_result": "回滚操作已确认，准备工作完成",
+        "prerequisites": [
+          "回滚操作已获得授权",
+          "相关开发和运维人员已通知",
+          "监控系统已关注"
+        ],
+        "manual_verification_required": true,
+        "estimated_duration_minutes": 3,
+        "status": "pending"
+      },
+      {
+        "step_id": "traffic-002-d0e1d989",
+        "step_type": "traffic",
+        "title": "摘除服务流量",
+        "description": "将 user-service 服务从负载均衡中摘除，等待现有请求处理完成",
+        "command": "kubectl -n production set deployment user-service replicas=0",
+        "expected_result": "服务实例已停止，流量已完全摘除",
+        "prerequisites": [
+          "确认没有关键业务在运行",
+          "监控系统已确认流量下降"
+        ],
+        "manual_verification_required": false,
+        "estimated_duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_id": "config-003-cede658b",
+        "step_type": "config",
+        "title": "回滚配置版本",
+        "description": "从配置版本 config-v2.2.0 回滚到 config-v2.2.0",
+        "command": "kubectl -n production apply -f k8s/production/user-service/config-v2.2.0.yaml",
+        "expected_result": "配置已更新到版本 config-v2.2.0",
+        "prerequisites": [
+          "目标配置文件 k8s/production/user-service/config-v2.2.0.yaml 存在",
+          "配置语法已验证"
+        ],
+        "manual_verification_required": true,
+        "estimated_duration_minutes": 3,
+        "status": "pending"
+      },
+      {
+        "step_id": "image-004-ad160dd8",
+        "step_type": "image",
+        "title": "回滚镜像版本",
+        "description": "从镜像 v2.3.0 回滚到 v2.2.0",
+        "command": "kubectl -n production set image deployment/user-service user-service=registry.example.com/user-service:v2.2.0",
+        "expected_result": "Deployment 镜像已更新为 registry.example.com/user-service:v2.2.0",
+        "prerequisites": [
+          "镜像 registry.example.com/user-service:v2.2.0 在仓库中可用",
+          "镜像拉取测试已通过"
+        ],
+        "manual_verification_required": false,
+        "estimated_duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_id": "service-005-300fbf2b",
+        "step_type": "service",
+        "title": "恢复服务实例",
+        "description": "重新启动 user-service 服务实例",
+        "command": "kubectl -n production set deployment user-service replicas=3",
+        "expected_result": "服务实例已恢复到预期数量，Pod状态正常",
+        "prerequisites": [
+          "配置和镜像更新已完成",
+          "依赖服务状态正常"
+        ],
+        "manual_verification_required": false,
+        "estimated_duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_id": "traffic-006-996443ca",
+        "step_type": "traffic",
+        "title": "恢复服务流量",
+        "description": "将 user-service 服务重新加入负载均衡",
+        "command": "kubectl -n production rollout status deployment/user-service --watch",
+        "expected_result": "服务已成功加入负载均衡，流量逐步恢复",
+        "prerequisites": [
+          "服务实例健康检查通过",
+          "应用日志无异常"
+        ],
+        "manual_verification_required": true,
+        "estimated_duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_id": "verify-007-34a1dffb",
+        "step_type": "verify",
+        "title": "回滚结果验证",
+        "description": "验证从 DEPLOY-20260616-002 回滚到 DEPLOY-20260615-001 的结果",
+        "command": "kubectl -n production get pods -l app=user-service -o wide ; curl -s http://user-service.production.svc/health | python -m json.tool",
+        "expected_result": "所有Pod状态正常，健康检查通过，业务接口返回预期结果",
+        "prerequisites": [
+          "流量已完全恢复",
+          "监控指标正常"
+        ],
+        "manual_verification_required": true,
+        "estimated_duration_minutes": 10,
+        "status": "pending"
+      }
+    ]
+  },
+  "execution_result": null
+}

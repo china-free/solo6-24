@@ -1,0 +1,48 @@
+mappings:
+  - image_tag: "v2.3.1"
+    config_version: "config-v2.3.0"
+    service_name: "user-service"
+    environment: "production"
+    valid_from: "2026-06-17T14:30:00"
+    is_active: true
+    metadata:
+      deploy_id: "DEPLOY-20260617-003"
+
+  - image_tag: "v2.3.0"
+    config_version: "config-v2.2.0"
+    service_name: "user-service"
+    environment: "production"
+    valid_from: "2026-06-16T16:00:00"
+    valid_to: "2026-06-17T14:30:00"
+    is_active: false
+    metadata:
+      deploy_id: "DEPLOY-20260616-002"
+
+  - image_tag: "v2.2.0"
+    config_version: "config-v2.2.0"
+    service_name: "user-service"
+    environment: "production"
+    valid_from: "2026-06-15T10:30:00"
+    valid_to: "2026-06-16T16:00:00"
+    is_active: false
+    metadata:
+      deploy_id: "DEPLOY-20260615-001"
+
+  - image_tag: "v1.5.0"
+    config_version: "config-v1.5.0"
+    service_name: "order-service"
+    environment: "production"
+    valid_from: "2026-06-17T11:00:00"
+    is_active: true
+    metadata:
+      deploy_id: "DEPLOY-20260617-004"
+
+  - image_tag: "v1.4.2"
+    config_version: "config-v1.4.0"
+    service_name: "order-service"
+    environment: "production"
+    valid_from: "2026-06-16T15:00:00"
+    valid_to: "2026-06-17T11:00:00"
+    is_active: false
+    metadata:
+      deploy_id: "DEPLOY-20260616-005"

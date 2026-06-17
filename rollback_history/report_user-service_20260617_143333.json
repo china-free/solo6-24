@@ -1,0 +1,364 @@
+{
+  "generated_at": "2026-06-17T14:33:33.620665",
+  "source_deployment": {
+    "deploy_id": "DEPLOY-20260617-003",
+    "service_name": "user-service",
+    "environment": "production",
+    "deploy_time": "2026-06-17T14:30:00",
+    "deployer": "zhang.san",
+    "status": "success",
+    "image": {
+      "repository": "registry.example.com",
+      "name": "user-service",
+      "tag": "v2.3.1",
+      "digest": "sha256:abc123def456",
+      "full_image": "registry.example.com/user-service:v2.3.1"
+    },
+    "config_version": {
+      "version": "config-v2.3.0",
+      "config_path": "k8s/production/user-service/config-v2.3.0.yaml",
+      "environment": "production",
+      "change_summary": "增加Redis连接池配置"
+    },
+    "database_changes": [
+      {
+        "script_name": "V2026061701__add_user_preferences.sql",
+        "script_path": "db/migrations/V2026061701__add_user_preferences.sql",
+        "version": "2026061701",
+        "is_reversible": true,
+        "rollback_script_path": "db/migrations/U2026061701__drop_user_preferences.sql",
+        "description": "新增用户偏好设置表"
+      }
+    ],
+    "change_summary": "新增用户偏好设置功能，优化登录流程",
+    "rollback_note": "回滚时需要先执行数据库回滚脚本",
+    "source_commit": "abc123def4567890",
+    "metadata": {}
+  },
+  "target_deployment": {
+    "deploy_id": "DEPLOY-20260616-002",
+    "service_name": "user-service",
+    "environment": "production",
+    "deploy_time": "2026-06-16T16:00:00",
+    "deployer": "li.si",
+    "status": "success",
+    "image": {
+      "repository": "registry.example.com",
+      "name": "user-service",
+      "tag": "v2.3.0",
+      "digest": "sha256:def456abc123",
+      "full_image": "registry.example.com/user-service:v2.3.0"
+    },
+    "config_version": {
+      "version": "config-v2.2.0",
+      "config_path": "k8s/production/user-service/config-v2.2.0.yaml",
+      "environment": "production",
+      "change_summary": "调整JVM内存参数"
+    },
+    "database_changes": [],
+    "change_summary": "修复用户信息更新Bug",
+    "rollback_note": "",
+    "source_commit": "def456abc1237890",
+    "metadata": {}
+  },
+  "check_report": {
+    "target_deploy_id": "DEPLOY-20260616-002",
+    "timestamp": "2026-06-17T14:33:33.487775",
+    "has_blockers": false,
+    "has_errors": true,
+    "has_warnings": true,
+    "checks": [
+      {
+        "name": "target_version_existence",
+        "severity": "info",
+        "passed": true,
+        "message": "目标版本 DEPLOY-20260616-002 存在且有效",
+        "details": {
+          "target_deploy_id": "DEPLOY-20260616-002"
+        }
+      },
+      {
+        "name": "database_reversibility",
+        "severity": "warning",
+        "passed": true,
+        "message": "数据库版本存在差异，需要执行回滚脚本",
+        "details": {
+          "total_changes": 1,
+          "irreversible_count": 0,
+          "rollback_script_missing_count": 0,
+          "irreversible_changes": [],
+          "rollback_script_missing": [],
+          "db_difference": [
+            {
+              "type": "remove",
+              "version": "2026061701",
+              "description": "需要回滚数据库版本 2026061701"
+            }
+          ]
+        }
+      },
+      {
+        "name": "image_config_match",
+        "severity": "info",
+        "passed": true,
+        "message": "目标版本的镜像与配置版本匹配正常",
+        "details": {
+          "target_image_tag": "v2.3.0",
+          "target_config_version": "config-v2.2.0",
+          "expected_config_version": "config-v2.2.0"
+        }
+      },
+      {
+        "name": "image_availability",
+        "severity": "info",
+        "passed": true,
+        "message": "镜像 registry.example.com/user-service:v2.3.0 在仓库中可用",
+        "details": {
+          "image_repository": "registry.example.com",
+          "image_name": "user-service",
+          "image_tag": "v2.3.0",
+          "image_digest": "sha256:def456abc123",
+          "full_image": "registry.example.com/user-service:v2.3.0"
+        }
+      },
+      {
+        "name": "config_file_existence",
+        "severity": "error",
+        "passed": false,
+        "message": "配置文件不存在: k8s/production/user-service/config-v2.2.0.yaml",
+        "details": {
+          "config_path": "k8s/production/user-service/config-v2.2.0.yaml",
+          "config_version": "config-v2.2.0",
+          "environment": "production",
+          "full_path": "k8s/production/user-service/config-v2.2.0.yaml"
+        }
+      },
+      {
+        "name": "version_compatibility",
+        "severity": "info",
+        "passed": true,
+        "message": "版本兼容，可以安全回滚: v2.3.1 -> v2.3.0",
+        "details": {
+          "source_image_tag": "v2.3.1",
+          "target_image_tag": "v2.3.0",
+          "version_comparison": "target_older"
+        }
+      },
+      {
+        "name": "deployment_chain",
+        "severity": "info",
+        "passed": true,
+        "message": "发布链完整，中间没有失败的发布",
+        "details": {
+          "relevant_deployments_count": 2,
+          "failed_deployments_in_between": []
+        }
+      }
+    ]
+  },
+  "diff_summary": [
+    {
+      "field": "image.tag",
+      "source_value": "v2.3.1",
+      "target_value": "v2.3.0",
+      "change_type": "modified",
+      "category": "image"
+    },
+    {
+      "field": "image.digest",
+      "source_value": "sha256:abc123def456",
+      "target_value": "sha256:def456abc123",
+      "change_type": "modified",
+      "category": "image"
+    },
+    {
+      "field": "config.version",
+      "source_value": "config-v2.3.0",
+      "target_value": "config-v2.2.0",
+      "change_type": "modified",
+      "category": "config"
+    },
+    {
+      "field": "config.config_path",
+      "source_value": "k8s/production/user-service/config-v2.3.0.yaml",
+      "target_value": "k8s/production/user-service/config-v2.2.0.yaml",
+      "change_type": "modified",
+      "category": "config"
+    },
+    {
+      "field": "database.2026061701",
+      "source_value": "V2026061701__add_user_preferences.sql",
+      "target_value": null,
+      "change_type": "removed",
+      "category": "database"
+    },
+    {
+      "field": "change_summary",
+      "source_value": "新增用户偏好设置功能，优化登录流程",
+      "target_value": "修复用户信息更新Bug",
+      "change_type": "modified",
+      "category": "metadata"
+    },
+    {
+      "field": "rollback_note",
+      "source_value": "回滚时需要先执行数据库回滚脚本",
+      "target_value": "",
+      "change_type": "modified",
+      "category": "metadata"
+    },
+    {
+      "field": "source_commit",
+      "source_value": "abc123def4567890",
+      "target_value": "def456abc1237890",
+      "change_type": "modified",
+      "category": "metadata"
+    }
+  ],
+  "plan": {
+    "source_deploy_id": "DEPLOY-20260617-003",
+    "target_deploy_id": "DEPLOY-20260616-002",
+    "service_name": "user-service",
+    "environment": "production",
+    "created_at": "2026-06-17T14:33:33.488026",
+    "total_estimated_minutes": 46,
+    "notes": [
+      "源版本: DEPLOY-20260617-003 (镜像: v2.3.1, 配置: config-v2.3.0)",
+      "目标版本: DEPLOY-20260616-002 (镜像: v2.3.0, 配置: config-v2.2.0)",
+      "服务: user-service, 环境: production",
+      "发布人: zhang.san, 发布时间: 2026-06-17 14:30:00",
+      "源版本变更摘要: 新增用户偏好设置功能，优化登录流程",
+      "源版本回滚说明: 回滚时需要先执行数据库回滚脚本",
+      "目标版本变更摘要: 修复用户信息更新Bug",
+      "注意: 存在 1 个警告，请详细查看检查报告"
+    ],
+    "warnings": [
+      "[错误] 配置文件不存在: k8s/production/user-service/config-v2.2.0.yaml",
+      "数据库变更回滚涉及 1 个版本，请仔细核对回滚脚本",
+      "包含需要手动回滚的数据库变更，需要DBA介入确认"
+    ],
+    "steps": [
+      {
+        "step_id": "prep-001-dc75e85c",
+        "step_type": "verify",
+        "title": "回滚前准备",
+        "description": "确认回滚参数：从版本 DEPLOY-20260617-003 (v2.3.1) 回滚到 DEPLOY-20260616-002 (v2.3.0)",
+        "command": "echo '确认回滚操作已获授权，相关人员已通知'",
+        "expected_result": "回滚操作已确认，准备工作完成",
+        "prerequisites": [
+          "回滚操作已获得授权",
+          "相关开发和运维人员已通知",
+          "监控系统已关注"
+        ],
+        "manual_verification_required": true,
+        "estimated_duration_minutes": 3,
+        "status": "pending"
+      },
+      {
+        "step_id": "db-002-34b0ba4c",
+        "step_type": "database",
+        "title": "回滚数据库变更 2026061701",
+        "description": "回滚脚本: V2026061701__add_user_preferences.sql\n说明: 新增用户偏好设置表",
+        "command": "mysql -u user -p < db/migrations/U2026061701__drop_user_preferences.sql",
+        "expected_result": "数据库版本 2026061701 已成功回滚",
+        "prerequisites": [
+          "数据库备份已完成",
+          "回滚脚本已验证"
+        ],
+        "manual_verification_required": false,
+        "estimated_duration_minutes": 10,
+        "status": "pending"
+      },
+      {
+        "step_id": "traffic-003-23a1ad4b",
+        "step_type": "traffic",
+        "title": "摘除服务流量",
+        "description": "将 user-service 服务从负载均衡中摘除，等待现有请求处理完成",
+        "command": "kubectl -n production set deployment user-service replicas=0",
+        "expected_result": "服务实例已停止，流量已完全摘除",
+        "prerequisites": [
+          "确认没有关键业务在运行",
+          "监控系统已确认流量下降"
+        ],
+        "manual_verification_required": false,
+        "estimated_duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_id": "config-004-9c967029",
+        "step_type": "config",
+        "title": "回滚配置版本",
+        "description": "从配置版本 config-v2.3.0 回滚到 config-v2.2.0",
+        "command": "kubectl -n production apply -f k8s/production/user-service/config-v2.2.0.yaml",
+        "expected_result": "配置已更新到版本 config-v2.2.0",
+        "prerequisites": [
+          "目标配置文件 k8s/production/user-service/config-v2.2.0.yaml 存在",
+          "配置语法已验证"
+        ],
+        "manual_verification_required": true,
+        "estimated_duration_minutes": 3,
+        "status": "pending"
+      },
+      {
+        "step_id": "image-005-5f149d14",
+        "step_type": "image",
+        "title": "回滚镜像版本",
+        "description": "从镜像 v2.3.1 回滚到 v2.3.0",
+        "command": "kubectl -n production set image deployment/user-service user-service=registry.example.com/user-service:v2.3.0",
+        "expected_result": "Deployment 镜像已更新为 registry.example.com/user-service:v2.3.0",
+        "prerequisites": [
+          "镜像 registry.example.com/user-service:v2.3.0 在仓库中可用",
+          "镜像拉取测试已通过"
+        ],
+        "manual_verification_required": false,
+        "estimated_duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_id": "service-006-0cf1d984",
+        "step_type": "service",
+        "title": "恢复服务实例",
+        "description": "重新启动 user-service 服务实例",
+        "command": "kubectl -n production set deployment user-service replicas=3",
+        "expected_result": "服务实例已恢复到预期数量，Pod状态正常",
+        "prerequisites": [
+          "配置和镜像更新已完成",
+          "依赖服务状态正常"
+        ],
+        "manual_verification_required": false,
+        "estimated_duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_id": "traffic-007-da62ae89",
+        "step_type": "traffic",
+        "title": "恢复服务流量",
+        "description": "将 user-service 服务重新加入负载均衡",
+        "command": "kubectl -n production rollout status deployment/user-service --watch",
+        "expected_result": "服务已成功加入负载均衡，流量逐步恢复",
+        "prerequisites": [
+          "服务实例健康检查通过",
+          "应用日志无异常"
+        ],
+        "manual_verification_required": true,
+        "estimated_duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_id": "verify-008-629a4d64",
+        "step_type": "verify",
+        "title": "回滚结果验证",
+        "description": "验证从 DEPLOY-20260617-003 回滚到 DEPLOY-20260616-002 的结果",
+        "command": "kubectl -n production get pods -l app=user-service -o wide ; curl -s http://user-service.production.svc/health | python -m json.tool",
+        "expected_result": "所有Pod状态正常，健康检查通过，业务接口返回预期结果",
+        "prerequisites": [
+          "流量已完全恢复",
+          "监控指标正常"
+        ],
+        "manual_verification_required": true,
+        "estimated_duration_minutes": 10,
+        "status": "pending"
+      }
+    ]
+  },
+  "execution_result": null
+}

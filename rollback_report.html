@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>回滚报告 - user-service</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 3px solid #007bff; padding-bottom: 10px; }
+        h2 { color: #007bff; margin-top: 30px; }
+        h3 { color: #495057; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; font-weight: 600; }
+        tr:hover { background: #f8f9fa; }
+        .success { color: #28a745; }
+        .warning { color: #ffc107; }
+        .error { color: #dc3545; }
+        .blocker { color: #dc3545; font-weight: bold; }
+        pre { background: #272822; color: #f8f8f2; padding: 15px; border-radius: 4px; overflow-x: auto; }
+        code { background: #f8f9fa; padding: 2px 6px; border-radius: 3px; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-error { background: #f8d7da; color: #721c24; }
+        .info-box { background: #e9ecef; padding: 15px; border-radius: 4px; margin: 15px 0; }
+        .metadata { color: #6c757d; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 回滚报告 - user-service</h1>
+        <p class="metadata">
+            生成时间: 2026-06-17 14:34:35 |
+            环境: production
+        </p>
+
+        <h2>📦 版本信息</h2>
+        <table>
+            <tr><th>项目</th><th>源版本</th><th>目标版本</th></tr>
+            <tr><td>发布ID</td><td><code>DEPLOY-20260617-003</code></td><td><code>DEPLOY-20260616-002</code></td></tr>
+            <tr><td>发布时间</td><td>2026-06-17 14:30:00</td><td>2026-06-16 16:00:00</td></tr>
+            <tr><td>发布人</td><td>zhang.san</td><td>li.si</td></tr>
+            <tr><td>镜像</td><td><code>registry.example.com/user-service:v2.3.1</code></td><td><code>registry.example.com/user-service:v2.3.0</code></td></tr>
+            <tr><td>配置版本</td><td>config-v2.3.0</td><td>config-v2.2.0</td></tr>
+        </table>
+
+        <h2>🔍 依赖检查</h2>
+        <div class="info-box">
+            <strong>检查统计:</strong>
+            总计 7 项 |
+            <span class="badge badge-success">通过 6</span> |
+            <span class="badge badge-error">失败 1</span>
+        </div>
+        <table>
+            <tr><th>检查项</th><th>状态</th><th>严重程度</th><th>消息</th></tr>
+            
+            <tr>
+                <td>target_version_existence</td>
+                <td><span class="success">✅ 通过</span></td>
+                <td><span class="info">info</span></td>
+                <td>目标版本 DEPLOY-20260616-002 存在且有效</td>
+            </tr>
+            
+            <tr>
+                <td>database_reversibility</td>
+                <td><span class="success">✅ 通过</span></td>
+                <td><span class="warning">warning</span></td>
+                <td>数据库版本存在差异，需要执行回滚脚本</td>
+            </tr>
+            
+            <tr>
+                <td>image_config_match</td>
+                <td><span class="success">✅ 通过</span></td>
+                <td><span class="info">info</span></td>
+                <td>目标版本的镜像与配置版本匹配正常</td>
+            </tr>
+            
+            <tr>
+                <td>image_availability</td>
+                <td><span class="success">✅ 通过</span></td>
+                <td><span class="info">info</span></td>
+                <td>镜像 registry.example.com/user-service:v2.3.0 在仓库中可用</td>
+            </tr>
+            
+            <tr>
+                <td>config_file_existence</td>
+                <td><span class="error">❌ 失败</span></td>
+                <td><span class="error">error</span></td>
+                <td>配置文件不存在: k8s/production/user-service/config-v2.2.0.yaml</td>
+            </tr>
+            
+            <tr>
+                <td>version_compatibility</td>
+                <td><span class="success">✅ 通过</span></td>
+                <td><span class="info">info</span></td>
+                <td>版本兼容，可以安全回滚: v2.3.1 -> v2.3.0</td>
+            </tr>
+            
+            <tr>
+                <td>deployment_chain</td>
+                <td><span class="success">✅ 通过</span></td>
+                <td><span class="info">info</span></td>
+                <td>发布链完整，中间没有失败的发布</td>
+            </tr>
+            
+        </table>
+
+        <h2>📋 变更摘要</h2>
+        
+            
+            
+                
+                    
+                        
+                    
+                    
+                
+            
+                
+                    
+                    
+                
+            
+                
+                    
+                        
+                    
+                    
+                
+            
+                
+                    
+                    
+                
+            
+                
+                    
+                        
+                    
+                    
+                
+            
+                
+                    
+                        
+                    
+                    
+                
+            
+                
+                    
+                    
+                
+            
+                
+                    
+                    
+                
+            
+
+            
+            <h3>IMAGE</h3>
+            <table>
+                <tr><th>字段</th><th>变更类型</th><th>源值</th><th>目标值</th></tr>
+                
+                <tr>
+                    <td><code>image.tag</code></td>
+                    <td>modified</td>
+                    <td>v2.3.1</td>
+                    <td>v2.3.0</td>
+                </tr>
+                
+                <tr>
+                    <td><code>image.digest</code></td>
+                    <td>modified</td>
+                    <td>sha256:abc123def456</td>
+                    <td>sha256:def456abc123</td>
+                </tr>
+                
+            </table>
+            
+            <h3>CONFIG</h3>
+            <table>
+                <tr><th>字段</th><th>变更类型</th><th>源值</th><th>目标值</th></tr>
+                
+                <tr>
+                    <td><code>config.version</code></td>
+                    <td>modified</td>
+                    <td>config-v2.3.0</td>
+                    <td>config-v2.2.0</td>
+                </tr>
+                
+                <tr>
+                    <td><code>config.config_path</code></td>
+                    <td>modified</td>
+                    <td>k8s/production/user-service/config-v2.3.0.yaml</td>
+                    <td>k8s/production/user-service/config-v2.2.0.yaml</td>
+                </tr>
+                
+            </table>
+            
+            <h3>DATABASE</h3>
+            <table>
+                <tr><th>字段</th><th>变更类型</th><th>源值</th><th>目标值</th></tr>
+                
+                <tr>
+                    <td><code>database.2026061701</code></td>
+                    <td>removed</td>
+                    <td>V2026061701__add_user_preferences.sql</td>
+                    <td>-</td>
+                </tr>
+                
+            </table>
+            
+            <h3>METADATA</h3>
+            <table>
+                <tr><th>字段</th><th>变更类型</th><th>源值</th><th>目标值</th></tr>
+                
+                <tr>
+                    <td><code>change_summary</code></td>
+                    <td>modified</td>
+                    <td>新增用户偏好设置功能，优化登录流程</td>
+                    <td>修复用户信息更新Bug</td>
+                </tr>
+                
+                <tr>
+                    <td><code>rollback_note</code></td>
+                    <td>modified</td>
+                    <td>回滚时需要先执行数据库回滚脚本</td>
+                    <td>-</td>
+                </tr>
+                
+                <tr>
+                    <td><code>source_commit</code></td>
+                    <td>modified</td>
+                    <td>abc123def4567890</td>
+                    <td>def456abc1237890</td>
+                </tr>
+                
+            </table>
+            
+        
+
+        <h2>📝 回滚计划</h2>
+        <div class="info-box">
+            <strong>预计总耗时:</strong> 46 分钟
+        </div>
+
+        
+        <h3>⚠️  警告</h3>
+        <ul>
+            
+            <li class="warning">[错误] 配置文件不存在: k8s/production/user-service/config-v2.2.0.yaml</li>
+            
+            <li class="warning">数据库变更回滚涉及 1 个版本，请仔细核对回滚脚本</li>
+            
+            <li class="warning">包含需要手动回滚的数据库变更，需要DBA介入确认</li>
+            
+        </ul>
+        
+
+        
+        <h3>📌 备注</h3>
+        <ul>
+            
+            <li>源版本: DEPLOY-20260617-003 (镜像: v2.3.1, 配置: config-v2.3.0)</li>
+            
+            <li>目标版本: DEPLOY-20260616-002 (镜像: v2.3.0, 配置: config-v2.2.0)</li>
+            
+            <li>服务: user-service, 环境: production</li>
+            
+            <li>发布人: zhang.san, 发布时间: 2026-06-17 14:30:00</li>
+            
+            <li>源版本变更摘要: 新增用户偏好设置功能，优化登录流程</li>
+            
+            <li>源版本回滚说明: 回滚时需要先执行数据库回滚脚本</li>
+            
+            <li>目标版本变更摘要: 修复用户信息更新Bug</li>
+            
+            <li>注意: 存在 1 个警告，请详细查看检查报告</li>
+            
+        </ul>
+        
+
+        <h3>🔧 回滚步骤</h3>
+        <table>
+            <tr><th>#</th><th>类型</th><th>步骤</th><th>预计耗时</th><th>手动验证</th></tr>
+            
+            <tr>
+                <td>1</td>
+                <td>verify</td>
+                <td>回滚前准备</td>
+                <td>3 min</td>
+                <td>⚠️ 是</td>
+            </tr>
+            
+            <tr>
+                <td>2</td>
+                <td>database</td>
+                <td>回滚数据库变更 2026061701</td>
+                <td>10 min</td>
+                <td>否</td>
+            </tr>
+            
+            <tr>
+                <td>3</td>
+                <td>traffic</td>
+                <td>摘除服务流量</td>
+                <td>5 min</td>
+                <td>否</td>
+            </tr>
+            
+            <tr>
+                <td>4</td>
+                <td>config</td>
+                <td>回滚配置版本</td>
+                <td>3 min</td>
+                <td>⚠️ 是</td>
+            </tr>
+            
+            <tr>
+                <td>5</td>
+                <td>image</td>
+                <td>回滚镜像版本</td>
+                <td>5 min</td>
+                <td>否</td>
+            </tr>
+            
+            <tr>
+                <td>6</td>
+                <td>service</td>
+                <td>恢复服务实例</td>
+                <td>5 min</td>
+                <td>否</td>
+            </tr>
+            
+            <tr>
+                <td>7</td>
+                <td>traffic</td>
+                <td>恢复服务流量</td>
+                <td>5 min</td>
+                <td>⚠️ 是</td>
+            </tr>
+            
+            <tr>
+                <td>8</td>
+                <td>verify</td>
+                <td>回滚结果验证</td>
+                <td>10 min</td>
+                <td>⚠️ 是</td>
+            </tr>
+            
+        </table>
+
+        <h3>📜 详细命令</h3>
+        <pre><code>
+# Step 01: 回滚前准备
+# ⚠️  需要手动验证
+echo '确认回滚操作已获授权，相关人员已通知'
+
+
+# Step 02: 回滚数据库变更 2026061701
+mysql -u user -p < db/migrations/U2026061701__drop_user_preferences.sql
+
+
+# Step 03: 摘除服务流量
+kubectl -n production set deployment user-service replicas=0
+
+
+# Step 04: 回滚配置版本
+# ⚠️  需要手动验证
+kubectl -n production apply -f k8s/production/user-service/config-v2.2.0.yaml
+
+
+# Step 05: 回滚镜像版本
+kubectl -n production set image deployment/user-service user-service=registry.example.com/user-service:v2.3.0
+
+
+# Step 06: 恢复服务实例
+kubectl -n production set deployment user-service replicas=3
+
+
+# Step 07: 恢复服务流量
+# ⚠️  需要手动验证
+kubectl -n production rollout status deployment/user-service --watch
+
+
+# Step 08: 回滚结果验证
+# ⚠️  需要手动验证
+kubectl -n production get pods -l app=user-service -o wide ; curl -s http://user-service.production.svc/health | python -m json.tool
+
+</code></pre>
+    </div>
+</body>
+</html>
+        

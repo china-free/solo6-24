@@ -1,0 +1,12 @@
+{
+  "plan_id": "rbk-3ecd7800bc37",
+  "start_time": "2026-06-17T14:50:52.840020",
+  "end_time": "2026-06-17T14:50:53.054909",
+  "success": true,
+  "overall_result": "回滚执行完成，所有步骤均已通过",
+  "output_log": [],
+  "steps_executed": [],
+  "metadata": {
+    "_db_id": 1
+  }
+}

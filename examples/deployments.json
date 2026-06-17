@@ -1,0 +1,143 @@
+{
+  "deployments": [
+    {
+      "deploy_id": "DEPLOY-20260617-003",
+      "service_name": "user-service",
+      "environment": "production",
+      "deploy_time": "2026-06-17T14:30:00",
+      "deployer": "zhang.san",
+      "status": "success",
+      "image": {
+        "repository": "registry.example.com",
+        "name": "user-service",
+        "tag": "v2.3.1",
+        "digest": "sha256:abc123def456",
+        "build_time": "2026-06-17T10:00:00"
+      },
+      "config_version": {
+        "version": "config-v2.3.0",
+        "config_path": "k8s/production/user-service/config-v2.3.0.yaml",
+        "environment": "production",
+        "change_summary": "增加Redis连接池配置"
+      },
+      "database_changes": [
+        {
+          "script_name": "V2026061701__add_user_preferences.sql",
+          "script_path": "db/migrations/V2026061701__add_user_preferences.sql",
+          "version": "2026061701",
+          "is_reversible": true,
+          "rollback_script_path": "db/migrations/U2026061701__drop_user_preferences.sql",
+          "description": "新增用户偏好设置表"
+        }
+      ],
+      "change_summary": "新增用户偏好设置功能，优化登录流程",
+      "rollback_note": "回滚时需要先执行数据库回滚脚本",
+      "source_commit": "abc123def4567890"
+    },
+    {
+      "deploy_id": "DEPLOY-20260616-002",
+      "service_name": "user-service",
+      "environment": "production",
+      "deploy_time": "2026-06-16T16:00:00",
+      "deployer": "li.si",
+      "status": "success",
+      "image": {
+        "repository": "registry.example.com",
+        "name": "user-service",
+        "tag": "v2.3.0",
+        "digest": "sha256:def456abc123",
+        "build_time": "2026-06-16T14:00:00"
+      },
+      "config_version": {
+        "version": "config-v2.2.0",
+        "config_path": "k8s/production/user-service/config-v2.2.0.yaml",
+        "environment": "production",
+        "change_summary": "调整JVM内存参数"
+      },
+      "database_changes": [],
+      "change_summary": "修复用户信息更新Bug",
+      "rollback_note": "",
+      "source_commit": "def456abc1237890"
+    },
+    {
+      "deploy_id": "DEPLOY-20260615-001",
+      "service_name": "user-service",
+      "environment": "production",
+      "deploy_time": "2026-06-15T10:30:00",
+      "deployer": "wang.wu",
+      "status": "success",
+      "image": {
+        "repository": "registry.example.com",
+        "name": "user-service",
+        "tag": "v2.2.0",
+        "digest": "sha256:123abc456def",
+        "build_time": "2026-06-15T08:00:00"
+      },
+      "config_version": {
+        "version": "config-v2.2.0",
+        "config_path": "k8s/production/user-service/config-v2.2.0.yaml",
+        "environment": "production"
+      },
+      "database_changes": [
+        {
+          "script_name": "V2026061501__add_user_index.sql",
+          "script_path": "db/migrations/V2026061501__add_user_index.sql",
+          "version": "2026061501",
+          "is_reversible": false,
+          "description": "为用户表添加索引（不可回滚）"
+        }
+      ],
+      "change_summary": "用户列表查询性能优化",
+      "rollback_note": "包含不可回滚的数据库变更，回滚需DBA介入",
+      "source_commit": "123abc456def7890"
+    },
+    {
+      "deploy_id": "DEPLOY-20260617-004",
+      "service_name": "order-service",
+      "environment": "production",
+      "deploy_time": "2026-06-17T11:00:00",
+      "deployer": "zhao.liu",
+      "status": "failed",
+      "image": {
+        "repository": "registry.example.com",
+        "name": "order-service",
+        "tag": "v1.5.0",
+        "digest": "sha256:789xyz012uvw",
+        "build_time": "2026-06-17T09:00:00"
+      },
+      "config_version": {
+        "version": "config-v1.5.0",
+        "config_path": "k8s/production/order-service/config-v1.5.0.yaml",
+        "environment": "production"
+      },
+      "database_changes": [],
+      "change_summary": "订单创建流程重构",
+      "rollback_note": "发布失败，需要回滚",
+      "source_commit": "789xyz012uvw3456"
+    },
+    {
+      "deploy_id": "DEPLOY-20260616-005",
+      "service_name": "order-service",
+      "environment": "production",
+      "deploy_time": "2026-06-16T15:00:00",
+      "deployer": "qian.qi",
+      "status": "success",
+      "image": {
+        "repository": "registry.example.com",
+        "name": "order-service",
+        "tag": "v1.4.2",
+        "digest": "sha256:uvw789xyz012",
+        "build_time": "2026-06-16T12:00:00"
+      },
+      "config_version": {
+        "version": "config-v1.4.0",
+        "config_path": "k8s/production/order-service/config-v1.4.0.yaml",
+        "environment": "production"
+      },
+      "database_changes": [],
+      "change_summary": "修复订单超时问题",
+      "rollback_note": "",
+      "source_commit": "uvw789xyz0123456"
+    }
+  ]
+}
